@@ -1,0 +1,31 @@
+:root{
+	--bg: #eef3f3;
+	--muted: #6b7280;
+}
+
+body{
+	background: var(--bg);
+	font-family: Inter, system-ui, -apple-system, 'Helvetica Neue', Arial;
+}
+
+.app-root{
+	padding: 28px 20px;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.app-header h1{
+	margin: 0 0 6px 0;
+	font-size: 1.6rem;
+}
+.subtitle{ color: var(--muted); margin: 0 0 18px 0 }
+
+.cards-grid{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+@media (min-width: 900px){
+	.cards-grid{ justify-content: flex-start }
+}
