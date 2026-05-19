@@ -1,65 +1,104 @@
 .employee-card {
-  width: 260px;
-  background: #0ca7ea;
-  border-radius: 20px;
-  box-shadow: 0 6px 18px rgba(224, 25, 25, 0.927);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  margin: 12px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 255, 0.92));
+  box-shadow: 0 26px 60px rgba(14, 45, 105, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.employee-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(96, 165, 250, 0.12), transparent 24%),
+    radial-gradient(circle at bottom left, rgba(34, 197, 94, 0.08), transparent 20%);
+  pointer-events: none;
+}
+
+.employee-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 42px 100px rgba(14, 45, 105, 0.2);
+  border-color: rgba(37, 99, 235, 0.18);
 }
 
 .card-cover {
-  height: 100px;
+  height: 128px;
   background-size: cover;
   background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0));
+}
+
+.card-cover::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: -28px;
+  width: 90px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  filter: blur(10px);
 }
 
 .card-main {
-  padding: 12px 14px 16px 14px;
+  padding: 18px 18px 22px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   position: relative;
 }
 
 .profile-wrap {
   position: relative;
-  top: -30px;
+  top: -26px;
   display: flex;
-  justify-content: left;
+  justify-content: center;
 }
 
 .profile-pic {
-  width: 72px;
-  height: 72px;
+  width: 78px;
+  height: 78px;
   border-radius: 50%;
-  border: 4px solid #9baddc;
-  box-shadow: 0 4px 10px rgba(238, 238, 238, 0.08);
-  background: #ffffff;
+  border: 4px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 28px rgba(9, 47, 93, 0.14);
+  background: #fff;
+  object-fit: cover;
 }
 
 .card-info {
   text-align: center;
-  margin-top: -12px;
+  margin-top: -10px;
 }
 
 .card-name {
   margin: 0;
-  font-size: 1.05rem;
-  color: #222;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
 }
 
 .card-meta {
-  margin: 4px 0 0 0;
-  font-size: 0.85rem;
-  color: #666;
+  margin: 8px 0 0 0;
+  font-size: 0.92rem;
+  color: #5f6d7a;
 }
 
-.card-email { 
-  margin: 6px 0 0 0;
-  font-size: 0.82rem;
-  color: #444;
+.card-email {
+  margin: 10px 0 0 0;
+  font-size: 0.9rem;
+  color: #334155;
   word-break: break-word;
 }
 
@@ -67,21 +106,41 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 6px;
+  margin-top: 16px;
+  gap: 10px;
 }
 
 .status-badge {
-  padding: 6px 8px;
-  border-radius: 16px;
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
   text-transform: capitalize;
-  color: #fff;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.status-badge.active { background: #16a34a; }
-.status-badge.inactive { background: #9ca3af; }
+.status-badge.active {
+  background: rgba(34, 197, 94, 0.14);
+  color: #047857;
+  border-color: rgba(34, 197, 94, 0.24);
+}
+
+.status-badge.inactive {
+  background: rgba(148, 163, 184, 0.14);
+  color: #475569;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+.employee-card:hover .status-badge {
+  transform: translateY(-1px);
+}
 
 .id-badge {
-  font-size: 0.78rem;
-  color: #777;
+  font-size: 0.82rem;
+  color: #64748b;
 }
